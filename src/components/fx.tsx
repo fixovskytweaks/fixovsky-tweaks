@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 
 export function Page({ title, summary, actions, children }: { title: string; summary: string; actions?: ReactNode; children: ReactNode }) {
   return (
-    <div className="mx-auto w-full max-w-5xl space-y-8 px-5 py-8 md:px-12 md:py-12">
+    <div className="mx-auto w-full max-w-6xl space-y-8 px-5 py-8 md:px-12 md:py-12">
       <header className="flex flex-col gap-5 border-b pb-7 md:flex-row md:items-end md:justify-between">
         <div>
           <h1 className="text-3xl font-semibold md:text-4xl">{title}</h1>

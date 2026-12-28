@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Badge, Card, Empty, Toggle } from "./fx";
+import { DEFAULT_WARNING, WARNINGS } from "@/lib/warnings";
 import { applyRealTweak, listRealTweaks, revertRealTweak, type RealTweak } from "@/lib/realTweaks";
 
 const STATE_LABEL: Record<RealTweak["state"], string> = {
@@ -37,13 +38,14 @@ export function RealTweaks() {
   }
 
   return (
-    <Card>
-      <ul className="divide-y">
+    <div className="space-y-5">
+      <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {items.map((t) => (
-          <li key={t.id} className="flex items-start justify-between gap-8 py-6">
+          <li key={t.id} className="flex items-start justify-between gap-4 rounded-lg border bg-raised p-5">
             <div className="min-w-0">
               <div className="font-medium text-foreground">{t.name}</div>
               <div className="mt-1 text-sm leading-relaxed text-muted-foreground">{t.description}</div>
+              <p className="mt-2 text-sm leading-relaxed text-warn">Warning: {WARNINGS[t.id] ?? DEFAULT_WARNING}</p>
               <div className="mt-3 flex flex-wrap gap-2">
                 <Badge tone={t.state === "applied" ? "ok" : t.state === "partial" ? "warn" : "default"}>{STATE_LABEL[t.state]}</Badge>
                 {t.requires_admin && <Badge>Needs administrator</Badge>}
@@ -60,6 +62,6 @@ export function RealTweaks() {
         ))}
       </ul>
       {busy && <p className="mt-2 text-xs text-muted-foreground">Applying…</p>}
-    </Card>
+    </div>
   );
 }

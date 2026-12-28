@@ -10,9 +10,8 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as GamingRouteImport } from './routes/gaming'
+import { Route as BiosRouteImport } from './routes/bios'
 import { Route as MonitorRouteImport } from './routes/monitor'
-import { Route as OptimizerRouteImport } from './routes/optimizer'
 import { Route as RestoreRouteImport } from './routes/restore'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as TweaksRouteImport } from './routes/tweaks'
@@ -22,19 +21,14 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const GamingRoute = GamingRouteImport.update({
-  id: '/gaming',
-  path: '/gaming',
+const BiosRoute = BiosRouteImport.update({
+  id: '/bios',
+  path: '/bios',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MonitorRoute = MonitorRouteImport.update({
   id: '/monitor',
   path: '/monitor',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OptimizerRoute = OptimizerRouteImport.update({
-  id: '/optimizer',
-  path: '/optimizer',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RestoreRoute = RestoreRouteImport.update({
@@ -55,18 +49,16 @@ const TweaksRoute = TweaksRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/gaming': typeof GamingRoute
+  '/bios': typeof BiosRoute
   '/monitor': typeof MonitorRoute
-  '/optimizer': typeof OptimizerRoute
   '/restore': typeof RestoreRoute
   '/settings': typeof SettingsRoute
   '/tweaks': typeof TweaksRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/gaming': typeof GamingRoute
+  '/bios': typeof BiosRoute
   '/monitor': typeof MonitorRoute
-  '/optimizer': typeof OptimizerRoute
   '/restore': typeof RestoreRoute
   '/settings': typeof SettingsRoute
   '/tweaks': typeof TweaksRoute
@@ -74,38 +66,22 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/gaming': typeof GamingRoute
+  '/bios': typeof BiosRoute
   '/monitor': typeof MonitorRoute
-  '/optimizer': typeof OptimizerRoute
   '/restore': typeof RestoreRoute
   '/settings': typeof SettingsRoute
   '/tweaks': typeof TweaksRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths:
-    | '/'
-    | '/gaming'
-    | '/monitor'
-    | '/optimizer'
-    | '/restore'
-    | '/settings'
-    | '/tweaks'
+  fullPaths: '/' | '/bios' | '/monitor' | '/restore' | '/settings' | '/tweaks'
   fileRoutesByTo: FileRoutesByTo
-  to:
-    | '/'
-    | '/gaming'
-    | '/monitor'
-    | '/optimizer'
-    | '/restore'
-    | '/settings'
-    | '/tweaks'
+  to: '/' | '/bios' | '/monitor' | '/restore' | '/settings' | '/tweaks'
   id:
     | '__root__'
     | '/'
-    | '/gaming'
+    | '/bios'
     | '/monitor'
-    | '/optimizer'
     | '/restore'
     | '/settings'
     | '/tweaks'
@@ -113,9 +89,8 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  GamingRoute: typeof GamingRoute
+  BiosRoute: typeof BiosRoute
   MonitorRoute: typeof MonitorRoute
-  OptimizerRoute: typeof OptimizerRoute
   RestoreRoute: typeof RestoreRoute
   SettingsRoute: typeof SettingsRoute
   TweaksRoute: typeof TweaksRoute
@@ -130,11 +105,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/gaming': {
-      id: '/gaming'
-      path: '/gaming'
-      fullPath: '/gaming'
-      preLoaderRoute: typeof GamingRouteImport
+    '/bios': {
+      id: '/bios'
+      path: '/bios'
+      fullPath: '/bios'
+      preLoaderRoute: typeof BiosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/monitor': {
@@ -142,13 +117,6 @@ declare module '@tanstack/react-router' {
       path: '/monitor'
       fullPath: '/monitor'
       preLoaderRoute: typeof MonitorRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/optimizer': {
-      id: '/optimizer'
-      path: '/optimizer'
-      fullPath: '/optimizer'
-      preLoaderRoute: typeof OptimizerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/restore': {
@@ -177,9 +145,8 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  GamingRoute: GamingRoute,
+  BiosRoute: BiosRoute,
   MonitorRoute: MonitorRoute,
-  OptimizerRoute: OptimizerRoute,
   RestoreRoute: RestoreRoute,
   SettingsRoute: SettingsRoute,
   TweaksRoute: TweaksRoute,

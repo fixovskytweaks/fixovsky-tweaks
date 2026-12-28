@@ -1,14 +1,12 @@
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { isDesktop } from "@/lib/platform";
-import { Activity, Cpu, Gamepad2, LayoutDashboard, RotateCcw, Settings, SlidersHorizontal } from "lucide-react";
+import { Activity, CircuitBoard, Cpu, LayoutDashboard, RotateCcw, Settings } from "lucide-react";
 
 const ITEMS = [
   { to: "/", label: "Dashboard", icon: LayoutDashboard },
-  { to: "/optimizer", label: "PC Optimizer", icon: SlidersHorizontal },
   { to: "/tweaks", label: "Tweaks Library", icon: Cpu },
   { to: "/monitor", label: "Hardware Monitor", icon: Activity },
-  { to: "/gaming", label: "Gaming Performance", icon: Gamepad2 },
+  { to: "/bios", label: "BIOS Guide", icon: CircuitBoard },
   { to: "/restore", label: "Restore & Backups", icon: RotateCcw },
   { to: "/settings", label: "Settings", icon: Settings },
 ] as const;
@@ -36,11 +34,6 @@ export function Shell({ children }: { children: ReactNode }) {
         </div>
       </nav>
       <div className="min-w-0">
-        <div role="status" className="border-b border-warn/30 bg-warn/10 px-5 py-2.5 text-xs text-warn md:px-12">
-          {isDesktop()
-            ? "Only the Tweaks Library changes your PC so far. Monitor readings and gaming checks are still samples."
-            : "Preview mode: numbers and tweaks are samples, not readings from your PC, and nothing is applied."}
-        </div>
         <main>{children}</main>
       </div>
     </div>
